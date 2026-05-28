@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCREATOR — Calculadora de Precio 3D</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:   #00e5ff;
+      --brand2:  #7c4dff;
+      --dark:    #0a0a12;
+      --card:    #111122;
+      --card2:   #161630;
+      --border:  rgba(0,229,255,.18);
+      --text:    #e8eaff;
+      --muted:   #7880a0;
+      --green:   #00e676;
+      --red:     #ff1744;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated background ── */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridMove 18s linear infinite;
+    }
+    @keyframes gridMove {
+      from { background-position: 0 0; }
+      to   { background-position: 48px 48px; }
+    }
+
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(90px); z-index: 0;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: rgba(0,229,255,.12); top: -100px; left: -100px; }
+    .orb-2 { width: 380px; height: 380px; background: rgba(124,77,255,.12); bottom: -80px; right: -80px; animation-delay: -3s; }
+    @keyframes orbFloat {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px,30px) scale(1.08); }
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 580px; margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 38px; }
+
+    .logo-wrap {
+      display: inline-flex; align-items: center; gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .logo-icon {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      display: grid; place-items: center;
+      box-shadow: 0 0 28px rgba(0,229,255,.45);
+      animation: iconPulse 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes iconPulse {
+      0%,100% { box-shadow: 0 0 28px rgba(0,229,255,.45); }
+      50%      { box-shadow: 0 0 50px rgba(0,229,255,.75), 0 0 80px rgba(124,77,255,.35); }
+    }
+
+    .logo-icon svg { width: 30px; height: 30px; fill: #fff; }
+
+    .brand-name {
+      font-size: 2.2rem; font-weight: 800; letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--brand), var(--brand2), var(--brand));
+      background-size: 200%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer {
+      from { background-position: 0% center; }
+      to   { background-position: 200% center; }
+    }
+
+    .tagline {
+      color: var(--muted); font-size: .9rem; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-top: 4px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .card:hover {
+      border-color: rgba(0,229,255,.35);
+      box-shadow: 0 0 32px rgba(0,229,255,.08);
+    }
+
+    .section-title {
+      font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--brand);
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* ── Inputs ── */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .82rem; color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .unit-badge {
+      font-size: .7rem; font-weight: 600;
+      background: rgba(0,229,255,.1);
+      color: var(--brand); border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    .input-wrap { position: relative; }
+
+    input[type="number"] {
+      width: 100%; padding: 11px 16px;
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      color: var(--text); font-size: 1rem; font-weight: 600;
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    input[type="number"]:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(0,229,255,.15);
+    }
+
+    /* ── Range slider ── */
+    .slider-wrap { display: flex; align-items: center; gap: 12px; }
+
+    input[type="range"] {
+      flex: 1; height: 4px;
+      -webkit-appearance: none; background: rgba(255,255,255,.1);
+      border-radius: 2px; outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 10px rgba(0,229,255,.5);
+      transition: transform .2s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+
+    .range-val {
+      font-size: .9rem; font-weight: 700; color: var(--brand);
+      min-width: 36px; text-align: right;
+    }
+
+    /* ── Results ── */
+    .result-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .result-row:last-child { border-bottom: none; }
+
+    .result-label { font-size: .85rem; color: var(--muted); }
+
+    .result-value {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      font-variant-numeric: tabular-nums;
+      transition: all .3s;
+    }
+
+    /* ── Price box ── */
+    .price-box {
+      background: linear-gradient(135deg, rgba(0,229,255,.08), rgba(124,77,255,.08));
+      border: 1px solid rgba(0,229,255,.3);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+
+    .price-box::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .price-label {
+      font-size: .72rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 3.2rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(90deg, var(--brand), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .price-currency {
+      font-size: 1.4rem; font-weight: 700; vertical-align: super;
+      margin-right: 4px;
+    }
+
+    .price-note {
+      font-size: .78rem; color: var(--muted); margin-top: 10px;
+    }
+
+    /* ── Pulse animation on update ── */
+    @keyframes valuePop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .pop { animation: valuePop .35s cubic-bezier(.34,1.56,.64,1); }
+
+    /* ── Breakdown bar ── */
+    .bar-section { margin-top: 20px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); margin-bottom: 5px; }
+    .bar-track {
+      height: 8px; border-radius: 4px;
+      background: rgba(255,255,255,.06);
+      overflow: hidden; margin-bottom: 12px;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 4px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+    .bar-mat  { background: linear-gradient(90deg, var(--brand), #00b8d4); }
+    .bar-mach { background: linear-gradient(90deg, var(--brand2), #b388ff); }
+    .bar-elec { background: linear-gradient(90deg, var(--green), #69f0ae); }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center; margin-top: 28px;
+      color: var(--muted); font-size: .75rem;
+    }
+    .footer span { color: var(--brand); }
+
+    /* ── Particles ── */
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--brand);
+      opacity: 0;
+      animation: particleFly linear infinite;
+    }
+    @keyframes particleFly {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: .6; }
+      90%  { opacity: .3; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="particles" id="particles"></div>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <!-- 3D printer icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 5h16v3H4zm0 4h2v6H4zm14 0h2v6h-2zM8 9h8v2H8zm0 4h8v6H8zm2 2v2h4v-2z"/>
+        </svg>
+      </div>
+      <div class="brand-name">GCREATOR</div>
+    </div>
+    <div class="tagline">Calculadora de Precio · Impresión 3D</div>
+  </div>
+
+  <!-- Inputs: Material + Tiempo -->
+  <div class="card">
+    <div class="section-title">Datos de impresión</div>
+
+    <div class="field">
+      <label>Gramos usados <span class="unit-badge">g</span></label>
+      <div class="input-wrap">
+        <input type="number" id="gramos" value="62.54" min="0" step="0.01" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Horas de impresión <span class="unit-badge">hrs</span></label>
+      <div class="slider-wrap">
+        <input type="range" id="horasRange" min="0.5" max="48" step="0.5" value="2.6" />
+        <input type="number" id="horas" value="2.6" min="0" step="0.1" style="width:90px;flex-shrink:0;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Inputs: Costos -->
+  <div class="card">
+    <div class="section-title">Costos base</div>
+
+    <div class="field">
+      <label>Costo por gramo <span class="unit-badge">L/g</span></label>
+      <input type="number" id="costogramo" value="0.80" min="0" step="0.01" />
+    </div>
+
+    <div class="field">
+      <label>Costo hora máquina <span class="unit-badge">L/hr</span></label>
+      <input type="number" id="costohora" value="50" min="0" step="1" />
+    </div>
+
+    <div class="field">
+      <label>Electricidad por impresión <span class="unit-badge">L</span></label>
+      <input type="number" id="electricidad" value="7" min="0" step="0.5" />
+    </div>
+  </div>
+
+  <!-- Factor de ganancia -->
+  <div class="card">
+    <div class="section-title">Margen de ganancia</div>
+    <div class="field">
+      <label>Factor de precio <span class="unit-badge" id="factorBadge">2.5x</span></label>
+      <div class="slider-wrap">
+        <input type="range" id="factorRange" min="1" max="6" step="0.1" value="2.5" />
+        <span class="range-val" id="factorVal">2.5x</span>
+      </div>
+    </div>
+    <div class="field">
+      <label style="font-size:.8rem; color:var(--muted); font-style:italic; margin-top:4px;">
+        Factor = 1 (sin ganancia) · 2x = 100% · 3x = 200%
+      </label>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  <div class="card">
+    <div class="section-title">Desglose de costos</div>
+
+    <div class="result-row">
+      <span class="result-label">Material</span>
+      <span class="result-value" id="rMaterial">L 0.00</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Máquina</span>
+      <span class="result-value" id="rMaquina">L 0.00</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Electricidad</span>
+      <span class="result-value" id="rElec">L 0.00</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label" style="color:var(--text);font-weight:700;">Costo total</span>
+      <span class="result-value" id="rTotal" style="color:var(--brand);">L 0.00</span>
+    </div>
+
+    <!-- Barras de proporción -->
+    <div class="bar-section">
+      <div class="bar-label"><span>Material</span><span id="pctMat">0%</span></div>
+      <div class="bar-track"><div class="bar-fill bar-mat" id="barMat" style="width:0%"></div></div>
+
+      <div class="bar-label"><span>Máquina</span><span id="pctMach">0%</span></div>
+      <div class="bar-track"><div class="bar-fill bar-mach" id="barMach" style="width:0%"></div></div>
+
+      <div class="bar-label"><span>Electricidad</span><span id="pctElec">0%</span></div>
+      <div class="bar-track"><div class="bar-fill bar-elec" id="barElec" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- Precio final -->
+  <div class="price-box">
+    <div class="price-label">Precio de venta sugerido</div>
+    <div class="price-amount" id="precio">
+      <span class="price-currency">L</span><span id="precioVal">0.00</span>
+    </div>
+    <div class="price-note" id="precioNote">Margen: L 0.00 · Factor: 2.5x</div>
+  </div>
+
+  <div class="footer">
+    Hecho para <span>GCREATOR</span> · Impresión 3D profesional
+  </div>
+
+</div>
+
+<script>
+  // ── Particles ──
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    p.style.opacity = Math.random() * .5;
+    if (i % 3 === 0) p.style.background = 'var(--brand2)';
+    if (i % 3 === 1) p.style.background = 'var(--green)';
+    container.appendChild(p);
+  }
+
+  // ── Inputs ──
+  const ids = ['gramos','horas','costogramo','costohora','electricidad'];
+  const get = id => parseFloat(document.getElementById(id).value) || 0;
+
+  function fmt(n) {
+    return n.toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function pop(el) {
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+
+  function calc() {
+    const g  = get('gramos');
+    const h  = get('horas');
+    const cg = get('costogramo');
+    const ch = get('costohora');
+    const el = get('electricidad');
+    const f  = parseFloat(document.getElementById('factorRange').value) || 1;
+
+    const mat   = g * cg;
+    const mach  = h * ch;
+    const total = mat + mach + el;
+    const precio = total * f;
+    const margen = precio - total;
+
+    // resultados
+    document.getElementById('rMaterial').textContent  = 'L ' + fmt(mat);
+    document.getElementById('rMaquina').textContent   = 'L ' + fmt(mach);
+    document.getElementById('rElec').textContent      = 'L ' + fmt(el);
+    document.getElementById('rTotal').textContent     = 'L ' + fmt(total);
+
+    const pEl = document.getElementById('precioVal');
+    pEl.textContent = fmt(precio);
+    pop(document.getElementById('precio'));
+
+    document.getElementById('precioNote').textContent =
+      `Margen: L ${fmt(margen)} · Factor: ${f.toFixed(1)}x`;
+
+    // barras
+    if (total > 0) {
+      const pm = (mat / total * 100).toFixed(1);
+      const pc = (mach / total * 100).toFixed(1);
+      const pe = (el / total * 100).toFixed(1);
+      document.getElementById('barMat').style.width  = pm + '%';
+      document.getElementById('barMach').style.width = pc + '%';
+      document.getElementById('barElec').style.width = pe + '%';
+      document.getElementById('pctMat').textContent  = pm + '%';
+      document.getElementById('pctMach').textContent = pc + '%';
+      document.getElementById('pctElec').textContent = pe + '%';
+    }
+  }
+
+  // ── Sync sliders ──
+  const horasRange = document.getElementById('horasRange');
+  const horasInput = document.getElementById('horas');
+  horasRange.addEventListener('input', () => { horasInput.value = horasRange.value; calc(); });
+  horasInput.addEventListener('input', () => { horasRange.value = horasInput.value; calc(); });
+
+  const factorRange = document.getElementById('factorRange');
+  factorRange.addEventListener('input', () => {
+    const v = parseFloat(factorRange.value).toFixed(1) + 'x';
+    document.getElementById('factorVal').textContent  = v;
+    document.getElementById('factorBadge').textContent = v;
+    calc();
+  });
+
+  // ── Listen all inputs ──
+  document.querySelectorAll('input[type="number"]').forEach(inp => {
+    inp.addEventListener('input', calc);
+  });
+
+  // ── Init ──
+  calc();
+</script>
+</body>
+</html>
