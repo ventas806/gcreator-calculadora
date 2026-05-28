@@ -13,12 +13,13 @@
       --dark:    #0a0a12;
       --card:    #111122;
       --card2:   #161630;
-      --border:  rgba(0,229,255,.18);
+      --border:  rgba(0,229,255,.15);
       --text:    #e8eaff;
       --muted:   #7880a0;
       --green:   #00e676;
       --orange:  #ff9100;
       --yellow:  #ffd740;
+      --pink:    #ff4081;
     }
 
     body {
@@ -29,31 +30,29 @@
       overflow-x: hidden;
     }
 
-    /* Animated background */
+    /* ── Background ── */
     .bg-grid {
       position: fixed; inset: 0; z-index: 0;
       background-image:
-        linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px);
+        linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px);
       background-size: 48px 48px;
-      animation: gridMove 18s linear infinite;
+      animation: gridMove 20s linear infinite;
     }
     @keyframes gridMove {
       from { background-position: 0 0; }
       to   { background-position: 48px 48px; }
     }
-
     .orb {
-      position: fixed; border-radius: 50%; filter: blur(90px); z-index: 0;
-      animation: orbFloat 8s ease-in-out infinite alternate;
+      position: fixed; border-radius: 50%; filter: blur(100px); z-index: 0;
+      animation: orbFloat 9s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 420px; height: 420px; background: rgba(0,229,255,.12); top: -100px; left: -100px; }
-    .orb-2 { width: 380px; height: 380px; background: rgba(124,77,255,.12); bottom: -80px; right: -80px; animation-delay: -3s; }
+    .orb-1 { width: 500px; height: 500px; background: rgba(0,229,255,.09); top: -150px; left: -150px; }
+    .orb-2 { width: 420px; height: 420px; background: rgba(124,77,255,.09); bottom: -100px; right: -100px; animation-delay: -4s; }
     @keyframes orbFloat {
       from { transform: translate(0,0) scale(1); }
-      to   { transform: translate(30px,30px) scale(1.08); }
+      to   { transform: translate(25px,25px) scale(1.07); }
     }
-
     .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .particle {
       position: absolute; border-radius: 50%; opacity: 0;
@@ -61,42 +60,42 @@
     }
     @keyframes particleFly {
       0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-      10%  { opacity: .6; }
-      90%  { opacity: .3; }
+      10%  { opacity: .5; }
+      90%  { opacity: .2; }
       100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
     }
 
-    /* Layout */
-    .wrapper {
+    /* ── Page shell ── */
+    .page {
       position: relative; z-index: 1;
-      max-width: 600px; margin: 0 auto;
-      padding: 40px 20px 60px;
+      max-width: 1160px; margin: 0 auto;
+      padding: 36px 24px 60px;
     }
 
-    /* Header */
-    .header { text-align: center; margin-bottom: 38px; }
-
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
     .logo-wrap {
       display: inline-flex; align-items: center; gap: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-
     .logo-icon {
-      width: 54px; height: 54px; border-radius: 14px;
+      width: 50px; height: 50px; border-radius: 13px;
       background: linear-gradient(135deg, var(--brand), var(--brand2));
       display: grid; place-items: center;
-      box-shadow: 0 0 28px rgba(0,229,255,.45);
+      box-shadow: 0 0 26px rgba(0,229,255,.4);
       animation: iconPulse 3s ease-in-out infinite;
       flex-shrink: 0;
     }
     @keyframes iconPulse {
-      0%,100% { box-shadow: 0 0 28px rgba(0,229,255,.45); }
-      50%      { box-shadow: 0 0 50px rgba(0,229,255,.75), 0 0 80px rgba(124,77,255,.35); }
+      0%,100% { box-shadow: 0 0 26px rgba(0,229,255,.4); }
+      50%      { box-shadow: 0 0 48px rgba(0,229,255,.7), 0 0 80px rgba(124,77,255,.3); }
     }
-    .logo-icon svg { width: 30px; height: 30px; fill: #fff; }
-
+    .logo-icon svg { width: 28px; height: 28px; fill: #fff; }
     .brand-name {
-      font-size: 2.2rem; font-weight: 800; letter-spacing: 3px;
+      font-size: 2rem; font-weight: 800; letter-spacing: 3px;
       background: linear-gradient(90deg, var(--brand), var(--brand2), var(--brand));
       background-size: 200%;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -106,35 +105,52 @@
       from { background-position: 0% center; }
       to   { background-position: 200% center; }
     }
-
-    .tagline { color: var(--muted); font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase; }
-
+    .tagline { color: var(--muted); font-size: .82rem; letter-spacing: 1.5px; text-transform: uppercase; }
     .pro-badge {
-      display: inline-block; margin-top: 8px;
+      display: inline-block; margin-top: 7px;
       background: linear-gradient(90deg, var(--orange), var(--yellow));
-      color: #000; font-size: .65rem; font-weight: 800;
-      letter-spacing: 2px; padding: 3px 10px; border-radius: 20px;
+      color: #000; font-size: .63rem; font-weight: 800;
+      letter-spacing: 2px; padding: 3px 12px; border-radius: 20px;
     }
 
-    /* Card */
+    /* ── Two-column layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Inputs column — normal scroll */
+    .col-inputs { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Results column — sticky */
+    .col-results {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── Card ── */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 26px 22px;
-      margin-bottom: 16px;
+      border-radius: 18px;
+      padding: 22px 22px 18px;
       backdrop-filter: blur(8px);
       transition: border-color .3s, box-shadow .3s;
     }
     .card:hover {
-      border-color: rgba(0,229,255,.32);
-      box-shadow: 0 0 30px rgba(0,229,255,.07);
+      border-color: rgba(0,229,255,.3);
+      box-shadow: 0 0 28px rgba(0,229,255,.06);
     }
 
     .section-title {
-      font-size: .7rem; font-weight: 700; letter-spacing: 2px;
+      font-size: .68rem; font-weight: 700; letter-spacing: 2px;
       text-transform: uppercase; color: var(--brand);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex; align-items: center; gap: 8px;
     }
     .section-title::after {
@@ -142,132 +158,138 @@
       background: linear-gradient(90deg, var(--border), transparent);
     }
 
-    /* Two-column grid for inputs */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+    /* ── Grid inputs ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .field { margin-bottom: 14px; }
-    .field:last-child { margin-bottom: 0; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
 
     label {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: .8rem; color: var(--muted); margin-bottom: 6px;
+      font-size: .77rem; color: var(--muted);
     }
-
     .unit-badge {
-      font-size: .68rem; font-weight: 600;
+      font-size: .66rem; font-weight: 600;
       background: rgba(0,229,255,.1);
-      color: var(--brand); border-radius: 6px; padding: 2px 8px;
+      color: var(--brand); border-radius: 6px; padding: 2px 7px;
     }
 
     input[type="number"] {
-      width: 100%; padding: 10px 14px;
+      width: 100%; padding: 9px 13px;
       background: var(--card2);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 12px;
-      color: var(--text); font-size: 1rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 11px;
+      color: var(--text); font-size: .97rem; font-weight: 600;
       outline: none;
-      transition: border-color .25s, box-shadow .25s;
+      transition: border-color .22s, box-shadow .22s;
       -moz-appearance: textfield;
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
     input[type="number"]:focus {
       border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(0,229,255,.15);
+      box-shadow: 0 0 0 3px rgba(0,229,255,.13);
     }
 
     /* Sliders */
-    .slider-wrap { display: flex; align-items: center; gap: 10px; }
+    .slider-field { display: flex; flex-direction: column; gap: 6px; }
+    .slider-row { display: flex; align-items: center; gap: 10px; }
     input[type="range"] {
-      flex: 1; height: 4px;
+      flex: 1; height: 4px; cursor: pointer;
       -webkit-appearance: none; background: rgba(255,255,255,.1);
-      border-radius: 2px; outline: none; cursor: pointer;
+      border-radius: 2px; outline: none;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 18px; height: 18px; border-radius: 50%;
+      width: 17px; height: 17px; border-radius: 50%;
       background: linear-gradient(135deg, var(--brand), var(--brand2));
       box-shadow: 0 0 10px rgba(0,229,255,.5);
-      transition: transform .2s;
+      transition: transform .18s;
     }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.25); }
-    .range-val { font-size: .9rem; font-weight: 700; color: var(--brand); min-width: 44px; text-align: right; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+    .range-val { font-size: .88rem; font-weight: 700; color: var(--brand); min-width: 46px; text-align: right; }
+    .hint { font-size: .7rem; color: var(--muted); font-style: italic; }
 
-    /* Results */
+    /* ── Results ── */
     .result-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 0;
+      padding: 8px 0;
       border-bottom: 1px solid rgba(255,255,255,.05);
     }
     .result-row:last-child { border-bottom: none; }
-    .result-label { font-size: .83rem; color: var(--muted); }
-    .result-value {
-      font-size: .98rem; font-weight: 700; color: var(--text);
-      font-variant-numeric: tabular-nums; transition: all .3s;
-    }
-    .result-row.subtotal .result-label,
-    .result-row.subtotal .result-value { color: var(--brand); }
-    .result-row.total-row .result-label { color: var(--text); font-weight: 700; font-size: .88rem; }
-    .result-row.total-row .result-value { color: var(--green); font-size: 1.05rem; }
+    .result-label { font-size: .81rem; color: var(--muted); }
+    .result-value { font-size: .95rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .result-row.is-subtotal .result-label,
+    .result-row.is-subtotal .result-value { color: var(--brand); font-weight: 700; }
+    .result-row.is-total .result-label { color: var(--text); font-weight: 700; font-size: .85rem; }
+    .result-row.is-total .result-value { color: var(--green); font-size: 1rem; }
 
-    /* Separator */
-    .sep { border: none; border-top: 1px dashed rgba(255,255,255,.1); margin: 6px 0; }
+    .sep { border: none; border-top: 1px dashed rgba(255,255,255,.08); margin: 4px 0; }
 
     /* Bars */
-    .bar-section { margin-top: 20px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: .73rem; color: var(--muted); margin-bottom: 4px; }
-    .bar-track {
-      height: 7px; border-radius: 4px;
-      background: rgba(255,255,255,.06); overflow: hidden; margin-bottom: 10px;
-    }
-    .bar-fill { height: 100%; border-radius: 4px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+    .bar-section { margin-top: 16px; display: flex; flex-direction: column; gap: 0; }
+    .bar-row { margin-bottom: 9px; }
+    .bar-label-row { display: flex; justify-content: space-between; font-size: .71rem; color: var(--muted); margin-bottom: 3px; }
+    .bar-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,.06); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; transition: width .45s cubic-bezier(.4,0,.2,1); }
     .bar-mat  { background: linear-gradient(90deg, var(--brand), #00b8d4); }
     .bar-mach { background: linear-gradient(90deg, var(--brand2), #b388ff); }
     .bar-elec { background: linear-gradient(90deg, var(--green), #69f0ae); }
     .bar-post { background: linear-gradient(90deg, var(--orange), #ffcc02); }
-    .bar-desp { background: linear-gradient(90deg, #ff4081, #f48fb1); }
+    .bar-desp { background: linear-gradient(90deg, var(--pink), #f48fb1); }
 
-    /* Price box */
+    /* ── Price box ── */
     .price-box {
       background: linear-gradient(135deg, rgba(0,229,255,.07), rgba(124,77,255,.07));
-      border: 1px solid rgba(0,229,255,.28);
-      border-radius: 20px;
-      padding: 30px 26px;
+      border: 1px solid rgba(0,229,255,.25);
+      border-radius: 18px;
+      padding: 26px 22px;
       text-align: center;
       position: relative; overflow: hidden;
     }
     .price-box::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,.1), transparent 70%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,.1), transparent 68%);
       pointer-events: none;
     }
-    .price-label { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .price-label { font-size: .67rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
     .price-amount {
-      font-size: 3.4rem; font-weight: 900; line-height: 1;
+      font-size: 3rem; font-weight: 900; line-height: 1;
       background: linear-gradient(90deg, var(--brand), var(--green));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+      transition: all .38s cubic-bezier(.34,1.56,.64,1);
     }
-    .price-currency { font-size: 1.4rem; font-weight: 700; vertical-align: super; margin-right: 4px; }
-    .price-note { font-size: .76rem; color: var(--muted); margin-top: 10px; }
+    .price-currency { font-size: 1.3rem; font-weight: 700; vertical-align: super; margin-right: 3px; }
+    .price-note { font-size: .73rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
     .price-sinisv {
-      display: inline-block; margin-top: 10px;
-      font-size: .68rem; color: var(--orange); font-weight: 600;
-      background: rgba(255,145,0,.1); border-radius: 6px; padding: 3px 10px;
-      letter-spacing: 1px;
+      display: inline-block; margin-top: 9px;
+      font-size: .66rem; color: var(--orange); font-weight: 600;
+      background: rgba(255,145,0,.1); border-radius: 6px; padding: 3px 10px; letter-spacing: 1px;
     }
 
     @keyframes valuePop {
       0%   { transform: scale(1); }
-      40%  { transform: scale(1.06); }
+      45%  { transform: scale(1.07); }
       100% { transform: scale(1); }
     }
-    .pop { animation: valuePop .35s cubic-bezier(.34,1.56,.64,1); }
+    .pop { animation: valuePop .32s cubic-bezier(.34,1.56,.64,1); }
 
-    /* Footer */
-    .footer { text-align: center; margin-top: 26px; color: var(--muted); font-size: .73rem; }
+    /* ── Flash highlight on result values ── */
+    @keyframes flashVal {
+      0%   { color: var(--brand); }
+      100% { color: inherit; }
+    }
+    .flash { animation: flashVal .4s ease-out; }
+
+    /* ── Footer ── */
+    .footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: .7rem; }
     .footer span { color: var(--brand); }
+
+    /* ── Mobile: stack columns ── */
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .col-results { position: static; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -277,7 +299,7 @@
 <div class="orb orb-2"></div>
 <div class="particles" id="particles"></div>
 
-<div class="wrapper">
+<div class="page">
 
   <!-- Header -->
   <div class="header">
@@ -293,136 +315,155 @@
     <div><span class="pro-badge">★ VERSIÓN PRO</span></div>
   </div>
 
-  <!-- Datos de impresión -->
-  <div class="card">
-    <div class="section-title">Datos de impresión</div>
-    <div class="grid-2">
-      <div class="field">
-        <label>Gramos usados <span class="unit-badge">g</span></label>
-        <input type="number" id="gramos" value="62.54" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label>Horas de impresión <span class="unit-badge">hrs</span></label>
-        <input type="number" id="horas" value="2.6" min="0" step="0.1" />
-      </div>
-    </div>
-    <div class="field" style="margin-top:4px;">
-      <label>Ajuste rápido de horas <span class="unit-badge" id="horasBadge">2.6 hrs</span></label>
-      <input type="range" id="horasRange" min="0.5" max="48" step="0.5" value="2.6" style="width:100%;" />
-    </div>
-  </div>
+  <!-- Two-column layout -->
+  <div class="layout">
 
-  <!-- Costos base -->
-  <div class="card">
-    <div class="section-title">Costos base</div>
-    <div class="grid-2">
-      <div class="field">
-        <label>Costo por gramo <span class="unit-badge">L/g</span></label>
-        <input type="number" id="costogramo" value="0.80" min="0" step="0.01" />
+    <!-- ══ LEFT: Inputs ══ -->
+    <div class="col-inputs">
+
+      <!-- Datos de impresión -->
+      <div class="card">
+        <div class="section-title">Datos de impresión</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Gramos usados <span class="unit-badge">g</span></label>
+            <input type="number" id="gramos" value="62.54" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label>Horas de impresión <span class="unit-badge">hrs</span></label>
+            <input type="number" id="horas" value="2.6" min="0" step="0.1" />
+          </div>
+        </div>
+        <div class="slider-field" style="margin-top:12px;">
+          <label>Ajuste rápido de horas <span class="unit-badge" id="horasBadge">2.6 hrs</span></label>
+          <input type="range" id="horasRange" min="0.5" max="48" step="0.5" value="2.6" />
+        </div>
       </div>
-      <div class="field">
-        <label>Costo hora máquina <span class="unit-badge">L/hr</span></label>
-        <input type="number" id="costohora" value="50" min="0" step="1" />
+
+      <!-- Costos base -->
+      <div class="card">
+        <div class="section-title">Costos base</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Costo por gramo <span class="unit-badge">L/g</span></label>
+            <input type="number" id="costogramo" value="0.80" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label>Costo hora máquina <span class="unit-badge">L/hr</span></label>
+            <input type="number" id="costohora" value="50" min="0" step="1" />
+          </div>
+          <div class="field">
+            <label>Electricidad <span class="unit-badge">L</span></label>
+            <input type="number" id="electricidad" value="7" min="0" step="0.5" />
+          </div>
+          <div class="field">
+            <label>Postprocesado / M.O. <span class="unit-badge">L</span></label>
+            <input type="number" id="postprocesado" value="30" min="0" step="1" />
+          </div>
+        </div>
       </div>
-      <div class="field">
-        <label>Electricidad <span class="unit-badge">L</span></label>
-        <input type="number" id="electricidad" value="7" min="0" step="0.5" />
+
+      <!-- Margen y desperdicio -->
+      <div class="card">
+        <div class="section-title">Margen y desperdicio</div>
+
+        <div class="slider-field" style="margin-bottom:16px;">
+          <label>Factor de ganancia <span class="unit-badge" id="factorBadge">2.5x</span></label>
+          <div class="slider-row">
+            <input type="range" id="factorRange" min="1" max="6" step="0.1" value="2.5" />
+            <span class="range-val" id="factorVal">2.5x</span>
+          </div>
+          <span class="hint">1x = sin ganancia · 2x = 100% · 3x = 200%</span>
+        </div>
+
+        <div class="slider-field">
+          <label>Desperdicio estimado <span class="unit-badge" id="despBadge">10%</span></label>
+          <div class="slider-row">
+            <input type="range" id="despRange" min="0" max="40" step="1" value="10" />
+            <span class="range-val" id="despVal">10%</span>
+          </div>
+          <span class="hint">Margen por fallas, soportes o impresiones fallidas</span>
+        </div>
       </div>
-      <div class="field">
-        <label>Postprocesado / Mano de obra <span class="unit-badge">L</span></label>
-        <input type="number" id="postprocesado" value="30" min="0" step="1" />
+
+    </div><!-- /col-inputs -->
+
+    <!-- ══ RIGHT: Results (sticky) ══ -->
+    <div class="col-results">
+
+      <!-- Desglose -->
+      <div class="card">
+        <div class="section-title">Desglose de costos</div>
+
+        <div class="result-row">
+          <span class="result-label">Material (filamento)</span>
+          <span class="result-value" id="rMaterial">L 0.00</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Máquina (desgaste)</span>
+          <span class="result-value" id="rMaquina">L 0.00</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Electricidad</span>
+          <span class="result-value" id="rElec">L 0.00</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Postprocesado / M.O.</span>
+          <span class="result-value" id="rPost">L 0.00</span>
+        </div>
+        <hr class="sep" />
+        <div class="result-row is-subtotal">
+          <span class="result-label">Subtotal</span>
+          <span class="result-value" id="rSubtotal">L 0.00</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Desperdicio (<span id="despPct">10</span>%)</span>
+          <span class="result-value" id="rDesp">L 0.00</span>
+        </div>
+        <hr class="sep" />
+        <div class="result-row is-total">
+          <span class="result-label">Costo total</span>
+          <span class="result-value" id="rTotal">L 0.00</span>
+        </div>
+
+        <!-- Barras -->
+        <div class="bar-section">
+          <div class="bar-row">
+            <div class="bar-label-row"><span>Material</span><span id="pctMat">0%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-mat" id="barMat" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-row"><span>Máquina</span><span id="pctMach">0%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-mach" id="barMach" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-row"><span>Electricidad</span><span id="pctElec">0%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-elec" id="barElec" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label-row"><span>Postprocesado</span><span id="pctPost">0%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-post" id="barPost" style="width:0%"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom:0">
+            <div class="bar-label-row"><span>Desperdicio</span><span id="pctDesp">0%</span></div>
+            <div class="bar-track"><div class="bar-fill bar-desp" id="barDesp" style="width:0%"></div></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Margen y desperdicio -->
-  <div class="card">
-    <div class="section-title">Margen y desperdicio</div>
-    <div class="field">
-      <label>Factor de ganancia <span class="unit-badge" id="factorBadge">2.5x</span></label>
-      <div class="slider-wrap">
-        <input type="range" id="factorRange" min="1" max="6" step="0.1" value="2.5" />
-        <span class="range-val" id="factorVal">2.5x</span>
+      <!-- Precio final -->
+      <div class="price-box">
+        <div class="price-label">Precio de venta sugerido</div>
+        <div class="price-amount" id="precio">
+          <span class="price-currency">L</span><span id="precioVal">0.00</span>
+        </div>
+        <div class="price-note" id="precioNote">Ganancia: L 0.00 · Factor: 2.5x · Desperdicio: 10%</div>
+        <div><span class="price-sinisv">⚠ Precio sin ISV (impuesto de ventas)</span></div>
       </div>
-      <div style="font-size:.73rem;color:var(--muted);margin-top:5px;font-style:italic;">
-        1x = sin ganancia · 2x = 100% · 3x = 200%
-      </div>
-    </div>
-    <div class="field">
-      <label>Desperdicio estimado <span class="unit-badge" id="despBadge">10%</span></label>
-      <div class="slider-wrap">
-        <input type="range" id="despRange" min="0" max="40" step="1" value="10" />
-        <span class="range-val" id="despVal">10%</span>
-      </div>
-      <div style="font-size:.73rem;color:var(--muted);margin-top:5px;font-style:italic;">
-        Margen por fallas, soportes o impresiones fallidas
-      </div>
-    </div>
-  </div>
 
-  <!-- Desglose -->
-  <div class="card">
-    <div class="section-title">Desglose de costos</div>
+    </div><!-- /col-results -->
 
-    <div class="result-row">
-      <span class="result-label">Material (filamento)</span>
-      <span class="result-value" id="rMaterial">L 0.00</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Máquina (desgaste)</span>
-      <span class="result-value" id="rMaquina">L 0.00</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Electricidad</span>
-      <span class="result-value" id="rElec">L 0.00</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Postprocesado / Mano de obra</span>
-      <span class="result-value" id="rPost">L 0.00</span>
-    </div>
-    <hr class="sep" />
-    <div class="result-row subtotal">
-      <span class="result-label">Subtotal</span>
-      <span class="result-value" id="rSubtotal">L 0.00</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Desperdicio (<span id="despPct">10</span>%)</span>
-      <span class="result-value" id="rDesp">L 0.00</span>
-    </div>
-    <hr class="sep" />
-    <div class="result-row total-row">
-      <span class="result-label">Costo total</span>
-      <span class="result-value" id="rTotal">L 0.00</span>
-    </div>
-
-    <!-- Barras -->
-    <div class="bar-section">
-      <div class="bar-label"><span>Material</span><span id="pctMat">0%</span></div>
-      <div class="bar-track"><div class="bar-fill bar-mat" id="barMat" style="width:0%"></div></div>
-
-      <div class="bar-label"><span>Máquina</span><span id="pctMach">0%</span></div>
-      <div class="bar-track"><div class="bar-fill bar-mach" id="barMach" style="width:0%"></div></div>
-
-      <div class="bar-label"><span>Electricidad</span><span id="pctElec">0%</span></div>
-      <div class="bar-track"><div class="bar-fill bar-elec" id="barElec" style="width:0%"></div></div>
-
-      <div class="bar-label"><span>Postprocesado</span><span id="pctPost">0%</span></div>
-      <div class="bar-track"><div class="bar-fill bar-post" id="barPost" style="width:0%"></div></div>
-
-      <div class="bar-label"><span>Desperdicio</span><span id="pctDesp">0%</span></div>
-      <div class="bar-track"><div class="bar-fill bar-desp" id="barDesp" style="width:0%"></div></div>
-    </div>
-  </div>
-
-  <!-- Precio final -->
-  <div class="price-box">
-    <div class="price-label">Precio de venta sugerido</div>
-    <div class="price-amount" id="precio">
-      <span class="price-currency">L</span><span id="precioVal">0.00</span>
-    </div>
-    <div class="price-note" id="precioNote">Ganancia: L 0.00 · Factor: 2.5x</div>
-    <div><span class="price-sinisv">⚠ Precio sin ISV (impuesto de ventas)</span></div>
-  </div>
+  </div><!-- /layout -->
 
   <div class="footer">
     Hecho para <span>GCREATOR</span> · Impresión 3D profesional · Honduras
@@ -433,27 +474,24 @@
 <script>
   // Particles
   const container = document.getElementById('particles');
-  for (let i = 0; i < 24; i++) {
+  const colors = ['var(--brand)', 'var(--brand2)', 'var(--green)', 'var(--orange)'];
+  for (let i = 0; i < 26; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
     p.style.left = Math.random() * 100 + '%';
     p.style.animationDuration = (8 + Math.random() * 14) + 's';
-    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.animationDelay   = (-Math.random() * 20) + 's';
     const sz = (2 + Math.random() * 3) + 'px';
     p.style.width = p.style.height = sz;
-    const colors = ['var(--brand)', 'var(--brand2)', 'var(--green)', 'var(--orange)'];
     p.style.background = colors[i % colors.length];
     container.appendChild(p);
   }
 
-  const get = id => parseFloat(document.getElementById(id).value) || 0;
+  const get  = id => parseFloat(document.getElementById(id).value) || 0;
+  const $    = id => document.getElementById(id);
 
   function fmt(n) {
-    return n.toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-
-  function pct(part, total) {
-    return total > 0 ? (part / total * 100).toFixed(1) + '%' : '0%';
+    return 'L ' + n.toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function pop(el) {
@@ -462,10 +500,16 @@
     el.classList.add('pop');
   }
 
-  function setBar(id, pctId, barId, part, total) {
-    const p = total > 0 ? (part / total * 100) : 0;
-    document.getElementById(barId).style.width = Math.min(p, 100) + '%';
-    document.getElementById(pctId).textContent = p.toFixed(1) + '%';
+  function flash(el) {
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }
+
+  function setBar(barId, pctId, part, total) {
+    const p = total > 0 ? Math.min(part / total * 100, 100) : 0;
+    $(barId).style.width = p.toFixed(1) + '%';
+    $(pctId).textContent = p.toFixed(1) + '%';
   }
 
   function calc() {
@@ -475,8 +519,8 @@
     const ch   = get('costohora');
     const el   = get('electricidad');
     const post = get('postprocesado');
-    const f    = parseFloat(document.getElementById('factorRange').value) || 1;
-    const dp   = parseFloat(document.getElementById('despRange').value) || 0;
+    const f    = parseFloat($('factorRange').value) || 1;
+    const dp   = parseFloat($('despRange').value)   || 0;
 
     const mat      = g * cg;
     const mach     = h * ch;
@@ -486,55 +530,62 @@
     const precio   = total * f;
     const ganancia = precio - total;
 
-    document.getElementById('rMaterial').textContent  = 'L ' + fmt(mat);
-    document.getElementById('rMaquina').textContent   = 'L ' + fmt(mach);
-    document.getElementById('rElec').textContent      = 'L ' + fmt(el);
-    document.getElementById('rPost').textContent      = 'L ' + fmt(post);
-    document.getElementById('rSubtotal').textContent  = 'L ' + fmt(subtotal);
-    document.getElementById('rDesp').textContent      = 'L ' + fmt(desp);
-    document.getElementById('rTotal').textContent     = 'L ' + fmt(total);
-    document.getElementById('despPct').textContent    = dp;
+    const results = [
+      ['rMaterial', mat],
+      ['rMaquina',  mach],
+      ['rElec',     el],
+      ['rPost',     post],
+      ['rSubtotal', subtotal],
+      ['rDesp',     desp],
+      ['rTotal',    total],
+    ];
+    results.forEach(([id, val]) => {
+      const el2 = $(id);
+      el2.textContent = fmt(val);
+      flash(el2);
+    });
 
-    document.getElementById('precioVal').textContent = fmt(precio);
-    pop(document.getElementById('precio'));
-    document.getElementById('precioNote').textContent =
-      `Ganancia: L ${fmt(ganancia)} · Factor: ${f.toFixed(1)}x · Desperdicio: ${dp}%`;
+    $('despPct').textContent = dp;
+    $('precioVal').textContent = total > 0
+      ? precio.toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : '0.00';
+    pop($('precio'));
 
-    // Barras (sobre el costo total)
-    setBar('rMaterial', 'pctMat',  'barMat',  mat,     total);
-    setBar('rMaquina',  'pctMach', 'barMach', mach,    total);
-    setBar('rElec',     'pctElec', 'barElec', el,      total);
-    setBar('rPost',     'pctPost', 'barPost', post,    total);
-    setBar('rDesp',     'pctDesp', 'barDesp', desp,    total);
+    $('precioNote').textContent =
+      `Ganancia: ${fmt(ganancia)} · Factor: ${f.toFixed(1)}x · Desperdicio: ${dp}%`;
+
+    setBar('barMat',  'pctMat',  mat,  total);
+    setBar('barMach', 'pctMach', mach, total);
+    setBar('barElec', 'pctElec', el,   total);
+    setBar('barPost', 'pctPost', post, total);
+    setBar('barDesp', 'pctDesp', desp, total);
   }
 
-  // Sync horas slider <-> input
-  const horasRange = document.getElementById('horasRange');
-  const horasInput = document.getElementById('horas');
-  horasRange.addEventListener('input', () => {
-    horasInput.value = horasRange.value;
-    document.getElementById('horasBadge').textContent = horasRange.value + ' hrs';
+  // Horas: slider <-> input
+  $('horasRange').addEventListener('input', function () {
+    $('horas').value = this.value;
+    $('horasBadge').textContent = this.value + ' hrs';
     calc();
   });
-  horasInput.addEventListener('input', () => {
-    horasRange.value = horasInput.value;
-    document.getElementById('horasBadge').textContent = horasInput.value + ' hrs';
+  $('horas').addEventListener('input', function () {
+    $('horasRange').value = this.value;
+    $('horasBadge').textContent = this.value + ' hrs';
     calc();
   });
 
-  // Factor slider
-  document.getElementById('factorRange').addEventListener('input', function() {
+  // Factor
+  $('factorRange').addEventListener('input', function () {
     const v = parseFloat(this.value).toFixed(1) + 'x';
-    document.getElementById('factorVal').textContent   = v;
-    document.getElementById('factorBadge').textContent = v;
+    $('factorVal').textContent   = v;
+    $('factorBadge').textContent = v;
     calc();
   });
 
-  // Desperdicio slider
-  document.getElementById('despRange').addEventListener('input', function() {
+  // Desperdicio
+  $('despRange').addEventListener('input', function () {
     const v = this.value + '%';
-    document.getElementById('despVal').textContent  = v;
-    document.getElementById('despBadge').textContent = v;
+    $('despVal').textContent  = v;
+    $('despBadge').textContent = v;
     calc();
   });
 
